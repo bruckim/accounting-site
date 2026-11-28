@@ -72,6 +72,20 @@ ul.links li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
 ul.links li:last-child { border-bottom: none; }
 ul.links small { color: var(--muted); margin-left: 6px; }
 
+/* 주요 지수 */
+.indices {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 22px 12px; margin-bottom: 24px;
+}
+.indices h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.indices .note { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); }
+.kr-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.kr-links span { font-weight: 700; font-size: 0.95rem; }
+.kr-links a {
+  text-decoration: none; font-size: 0.9rem; font-weight: 600;
+  background: var(--accent-soft); padding: 6px 12px; border-radius: 6px;
+}
+
 /* 소개 페이지 */
 .profile { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: start; }
 .profile .photo {

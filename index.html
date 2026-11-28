@@ -60,6 +60,32 @@
   <section id="securities">
     <h2>증권 정보</h2>
     <p class="lead">주요 증권의 기본 개념과 공시 확인 방법을 소개합니다.</p>
+
+    <div class="indices">
+      <h3>주요 지수</h3>
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js" async>
+        {
+          "symbols": [
+            { "proName": "FOREXCOM:DJI", "title": "다우존스 30" },
+            { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" },
+            { "proName": "FOREXCOM:NSXUSD", "title": "나스닥 100" }
+          ],
+          "isTransparent": true,
+          "showSymbolLogo": false,
+          "colorTheme": "light",
+          "locale": "kr"
+        }
+        </script>
+      </div>
+      <p class="note">미국 지수는 TradingView 제공 CFD 시세로, 실제 지수와 소폭 차이가 있거나 지연될 수 있습니다.</p>
+      <div class="kr-links">
+        <span>국내 지수</span>
+        <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener">KOSPI 시세 보기 →</a>
+        <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener">KOSDAQ 시세 보기 →</a>
+      </div>
+    </div>
     <div class="grid">
       <div class="card">
         <span class="tag">주식</span>
