@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>accounting.or.kr | 회계·증권 정보</title>
+<meta name="description" content="회계기준, 재무제표 읽는 법, 증권 기초, 공시 정보 등 회계와 증권에 관한 유용한 정보를 제공합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6675;
+    --line: #e3e7ec;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8eff6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--accent); }
+  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+  nav a:hover { color: var(--accent); }
+
+  .hero { padding: 72px 0 56px; }
+  .hero h1 { font-size: 2.3rem; line-height: 1.3; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 640px; margin: 0; }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 1.5rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+  section .lead { color: var(--muted); margin: 0 0 28px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 600;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 8px; border-radius: 4px; margin-bottom: 10px;
+  }
+
+  .search {
+    width: 100%; max-width: 420px; padding: 11px 14px; font-size: 1rem;
+    border: 1px solid var(--line); border-radius: 8px; margin-bottom: 20px; font-family: inherit;
+  }
+  dl.glossary { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  dl.glossary div { padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  dl.glossary div:last-child { border-bottom: none; }
+  dl.glossary dt { font-weight: 700; }
+  dl.glossary dd { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+  .empty { display: none; padding: 16px 22px; color: var(--muted); }
+
+  ul.links { list-style: none; padding: 0; margin: 0; }
+  ul.links li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  ul.links li:last-child { border-bottom: none; }
+  ul.links small { color: var(--muted); margin-left: 6px; }
+
+  footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  .disclaimer { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-bottom: 18px; }
+
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .hero h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">accounting<span>.or.kr</span></a>
+    <nav>
+      <a href="#accounting">회계</a>
+      <a href="#securities">증권</a>
+      <a href="#glossary">용어사전</a>
+      <a href="#links">유용한 사이트</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>회계와 증권,<br>정확하고 쉽게.</h1>
+    <p>회계기준과 재무제표 읽는 법부터 주식·채권의 기초, 공시 확인 방법까지 실무와 학습에 도움이 되는 정보를 정리합니다.</p>
+  </div>
+
+  <section id="accounting">
+    <h2>회계 정보</h2>
+    <p class="lead">회계기준과 재무제표의 기본 구조를 정리합니다.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">회계기준</span>
+        <h3>K-IFRS (한국채택국제회계기준)</h3>
+        <p>상장기업과 금융회사 등이 적용하는 회계기준입니다. 국제회계기준(IFRS)을 국내에 도입한 것입니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">회계기준</span>
+        <h3>일반기업회계기준</h3>
+        <p>K-IFRS를 적용하지 않는 외부감사 대상 비상장기업 등이 적용하는 기준입니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">재무제표</span>
+        <h3>재무제표의 구성</h3>
+        <p>재무상태표, 포괄손익계산서, 자본변동표, 현금흐름표, 주석으로 이루어집니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">감사</span>
+        <h3>감사의견의 종류</h3>
+        <p>적정, 한정, 부적정, 의견거절의 네 가지가 있습니다. 적정의견이 아니면 상장 유지에 영향을 줄 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="securities">
+    <h2>증권 정보</h2>
+    <p class="lead">주요 증권의 기본 개념과 공시 확인 방법을 소개합니다.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">주식</span>
+        <h3>주식 시장의 구분</h3>
+        <p>국내 주식시장은 유가증권시장(코스피), 코스닥시장, 코넥스시장으로 나뉩니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">채권</span>
+        <h3>채권의 기초</h3>
+        <p>채권은 발행자가 정해진 이자와 원금을 약속한 날에 지급하기로 한 증권입니다. 금리가 오르면 채권 가격은 내려갑니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">공시</span>
+        <h3>공시 확인하는 법</h3>
+        <p>상장·비상장 법인의 사업보고서와 감사보고서는 금융감독원 전자공시시스템(DART)에서 무료로 볼 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">펀드</span>
+        <h3>집합투자(펀드)</h3>
+        <p>여러 투자자의 돈을 모아 전문 운용사가 운용하는 상품입니다. 상장지수펀드(ETF)는 거래소에서 주식처럼 사고팝니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <h2>용어사전</h2>
+    <p class="lead">자주 쓰는 회계·증권 용어를 찾아보세요.</p>
+    <input class="search" id="q" type="search" placeholder="용어 검색 (예: PER, 유동비율)">
+    <dl class="glossary" id="terms">
+      <div><dt>PER (주가수익비율)</dt><dd>주가 ÷ 주당순이익(EPS). 이익 대비 주가가 몇 배인지 나타냅니다.</dd></div>
+      <div><dt>PBR (주가순자산비율)</dt><dd>주가 ÷ 주당순자산(BPS). 1보다 낮으면 장부상 순자산보다 싸게 거래된다는 뜻입니다.</dd></div>
+      <div><dt>EPS (주당순이익)</dt><dd>당기순이익 ÷ 발행주식수. 주식 1주가 벌어들인 이익입니다.</dd></div>
+      <div><dt>ROE (자기자본이익률)</dt><dd>당기순이익 ÷ 자기자본. 주주가 투자한 자본으로 얼마나 이익을 냈는지 보여줍니다.</dd></div>
+      <div><dt>유동비율</dt><dd>유동자산 ÷ 유동부채. 1년 안에 갚아야 할 빚을 감당할 능력을 나타냅니다.</dd></div>
+      <div><dt>부채비율</dt><dd>부채총계 ÷ 자본총계. 재무구조의 안정성을 보는 대표 지표입니다.</dd></div>
+      <div><dt>영업이익</dt><dd>매출액에서 매출원가와 판매비·관리비를 뺀 금액. 본업에서 번 이익입니다.</dd></div>
+      <div><dt>EBITDA</dt><dd>이자, 세금, 감가상각비, 무형자산상각비를 빼기 전 이익. 영업으로 만드는 현금창출력을 볼 때 씁니다.</dd></div>
+      <div><dt>감가상각</dt><dd>건물·기계처럼 오래 쓰는 자산의 취득원가를 사용 기간에 걸쳐 비용으로 나누는 절차입니다.</dd></div>
+      <div><dt>발생주의</dt><dd>현금이 오간 시점이 아니라 거래가 일어난 시점에 수익과 비용을 인식하는 회계 원칙입니다.</dd></div>
+    </dl>
+    <p class="empty" id="empty">찾는 용어가 없습니다.</p>
+  </section>
+
+  <section id="links">
+    <h2>유용한 사이트</h2>
+    <p class="lead">회계·증권 관련 공공기관과 공식 정보원입니다.</p>
+    <ul class="links">
+      <li><a href="https://dart.fss.or.kr" target="_blank" rel="noopener">DART 전자공시시스템</a><small>금융감독원 · 기업 공시, 사업보고서</small></li>
+      <li><a href="https://kind.krx.co.kr" target="_blank" rel="noopener">KIND 기업공시채널</a><small>한국거래소 · 상장기업 공시</small></li>
+      <li><a href="https://www.krx.co.kr" target="_blank" rel="noopener">한국거래소 (KRX)</a><small>시장 통계, 상장 정보</small></li>
+      <li><a href="https://www.kasb.or.kr" target="_blank" rel="noopener">한국회계기준원</a><small>회계기준 원문, 질의회신</small></li>
+      <li><a href="https://www.kicpa.or.kr" target="_blank" rel="noopener">한국공인회계사회</a><small>감사·회계 실무 자료</small></li>
+      <li><a href="https://www.fss.or.kr" target="_blank" rel="noopener">금융감독원</a><small>감독 규정, 회계 감리</small></li>
+      <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a><small>세법, 신고 일정</small></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <strong>안내</strong> · 이 사이트의 내용은 일반적인 학습과 정보 제공을 위한 것이며, 특정 증권의 매수·매도를 권유하거나 투자·세무 자문을 제공하지 않습니다. 회계기준과 법령은 개정될 수 있으니 최신 원문을 함께 확인하시기 바랍니다.
+    </div>
+    © 2026 accounting.or.kr
+  </div>
+</footer>
+
+<script>
+  const q = document.getElementById('q');
+  const items = document.querySelectorAll('#terms > div');
+  const empty = document.getElementById('empty');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach(el => {
+      const hit = el.textContent.toLowerCase().includes(v);
+      el.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>
