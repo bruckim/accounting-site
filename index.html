@@ -7,96 +7,19 @@
 <meta name="description" content="회계기준, 재무제표 읽는 법, 증권 기초, 공시 정보 등 회계와 증권에 관한 유용한 정보를 제공합니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<style>
-  :root {
-    --ink: #1c2430;
-    --muted: #5b6675;
-    --line: #e3e7ec;
-    --bg: #f7f8fa;
-    --card: #ffffff;
-    --accent: #1f4e79;
-    --accent-soft: #e8eff6;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.7;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  header {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; z-index: 10;
-  }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
-  .logo span { color: var(--accent); }
-  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 0.95rem; }
-  nav a:hover { color: var(--accent); }
-
-  .hero { padding: 72px 0 56px; }
-  .hero h1 { font-size: 2.3rem; line-height: 1.3; margin: 0 0 16px; letter-spacing: -0.02em; }
-  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 640px; margin: 0; }
-
-  section { padding: 48px 0; border-top: 1px solid var(--line); }
-  section h2 { font-size: 1.5rem; margin: 0 0 8px; letter-spacing: -0.01em; }
-  section .lead { color: var(--muted); margin: 0 0 28px; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 22px;
-  }
-  .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .tag {
-    display: inline-block; font-size: 0.75rem; font-weight: 600;
-    background: var(--accent-soft); color: var(--accent);
-    padding: 2px 8px; border-radius: 4px; margin-bottom: 10px;
-  }
-
-  .search {
-    width: 100%; max-width: 420px; padding: 11px 14px; font-size: 1rem;
-    border: 1px solid var(--line); border-radius: 8px; margin-bottom: 20px; font-family: inherit;
-  }
-  dl.glossary { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-  dl.glossary div { padding: 16px 22px; border-bottom: 1px solid var(--line); }
-  dl.glossary div:last-child { border-bottom: none; }
-  dl.glossary dt { font-weight: 700; }
-  dl.glossary dd { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
-  .empty { display: none; padding: 16px 22px; color: var(--muted); }
-
-  ul.links { list-style: none; padding: 0; margin: 0; }
-  ul.links li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
-  ul.links li:last-child { border-bottom: none; }
-  ul.links small { color: var(--muted); margin-left: 6px; }
-
-  footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
-  .disclaimer { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-bottom: 18px; }
-
-  @media (max-width: 640px) {
-    nav { display: none; }
-    .hero h1 { font-size: 1.8rem; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#">accounting<span>.or.kr</span></a>
+    <a class="logo" href="index.html">accounting<span>.or.kr</span></a>
     <nav>
-      <a href="#accounting">회계</a>
-      <a href="#securities">증권</a>
+      <a class="opt" href="#accounting">회계</a>
+      <a class="opt" href="#securities">증권</a>
       <a href="#glossary">용어사전</a>
-      <a href="#links">유용한 사이트</a>
+      <a href="column.html">칼럼</a>
+      <a href="about.html">소개</a>
     </nav>
   </div>
 </header>
