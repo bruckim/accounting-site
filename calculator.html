@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재무비율 계산기 | accounting.or.kr</title>
+<meta name="description" content="PER·PBR, ROE 듀퐁 분해, EV/EBITDA, 부채비율·유동비율, 연평균성장률(CAGR)을 바로 계산해 보세요.">
+<link rel="canonical" href="https://accounting.or.kr/calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="accounting.or.kr">
+<meta property="og:title" content="재무비율 계산기 | accounting.or.kr">
+<meta property="og:description" content="PER·PBR, ROE 듀퐁 분해, EV/EBITDA, 부채비율·유동비율, 연평균성장률(CAGR)을 바로 계산해 보세요.">
+<meta property="og:url" content="https://accounting.or.kr/calculator.html">
+<meta property="og:image" content="https://accounting.or.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .calcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 20px; }
+  .calc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+  .calc h3 { margin: 0 0 4px; font-size: 1.12rem; }
+  .calc .desc { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+  .calc label { display: grid; grid-template-columns: 1fr 170px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.93rem; }
+  .calc label small { color: var(--muted); }
+  .calc input { width: 100%; padding: 8px 10px; font-size: 0.95rem; font-family: inherit; text-align: right; border: 1px solid var(--line); border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .calc input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .out { margin-top: 14px; padding: 12px 14px; background: var(--accent-soft); border-radius: 8px; }
+  .out div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 0.93rem; }
+  .out b { color: var(--accent); font-size: 1.02rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .out .f { color: var(--muted); font-size: 0.8rem; }
+  .calc .tools { display: flex; gap: 8px; margin-top: 12px; }
+  .calc button { font-family: inherit; font-size: 0.82rem; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; }
+  .calc button:hover { border-color: var(--accent); color: var(--accent); }
+  .tip { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .unit-note { color: var(--muted); font-size: 0.9rem; margin: -12px 0 24px; }
+  @media (max-width: 640px) {
+    .calcs { grid-template-columns: 1fr; }
+    .calc { padding: 18px; }
+    .calc label { grid-template-columns: 1fr 130px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">accounting<span>.or.kr</span></a>
+    <nav>
+      <a href="about.html">소개</a>
+      <a href="column.html">칼럼</a>
+      <a class="opt" href="index.html#securities">증권</a>
+      <a class="opt" href="index.html#accounting">회계</a>
+      <a href="resources.html">자료실</a>
+      <a href="glossary.html">용어사전</a>
+      <a class="on" href="calculator.html">계산기</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>재무비율 계산기</h1>
+    <p>재무제표 숫자를 넣으면 주요 투자지표와 재무비율을 바로 계산합니다. 숫자는 DART 사업보고서에서 찾을 수 있습니다.</p>
+  </div>
+
+  <section>
+    <p class="unit-note">※ 금액은 같은 단위(예: 억원)로 넣으면 됩니다. 쉼표(,)를 넣어도 됩니다. 각 계산기의 <b>예시 넣기</b>를 누르면 가상의 숫자로 결과를 볼 수 있습니다.</p>
+    <div class="calcs">
+
+      <!-- 1. PER · PBR -->
+      <div class="calc" data-calc="val">
+        <h3>PER · PBR · 배당수익률</h3>
+        <p class="desc">주가가 이익과 순자산의 몇 배인지 계산합니다.</p>
+        <label><span>주가 <small>(원)</small></span><input data-k="price" inputmode="decimal"></label>
+        <label><span>주당순이익 EPS <small>(원)</small></span><input data-k="eps" inputmode="decimal"></label>
+        <label><span>주당순자산 BPS <small>(원)</small></span><input data-k="bps" inputmode="decimal"></label>
+        <label><span>주당배당금 DPS <small>(원)</small></span><input data-k="dps" inputmode="decimal"></label>
+        <div class="out">
+          <div><span>PER <span class="f">= 주가 ÷ EPS</span></span><b data-o="per">–</b></div>
+          <div><span>PBR <span class="f">= 주가 ÷ BPS</span></span><b data-o="pbr">–</b></div>
+          <div><span>배당수익률 <span class="f">= DPS ÷ 주가</span></span><b data-o="dy">–</b></div>
+          <div><span>ROE (암묵) <span class="f">= PBR ÷ PER</span></span><b data-o="roe">–</b></div>
+        </div>
+        <div class="tools"><button data-ex>예시 넣기</button><button data-clear>지우기</button></div>
+        <p class="tip">EPS가 마이너스(적자)이면 PER은 의미가 없습니다. PBR이 1보다 낮으면 장부상 순자산보다 싸게 거래된다는 뜻입니다.</p>
+      </div>
+
+      <!-- 2. ROE 듀퐁 -->
+      <div class="calc" data-calc="dupont">
+        <h3>ROE 듀퐁(DuPont) 분해</h3>
+        <p class="desc">ROE를 수익성 × 효율성 × 레버리지로 나누어 봅니다.</p>
+        <label>매출액<input data-k="sales" inputmode="decimal"></label>
+        <label>당기순이익<input data-k="ni" inputmode="decimal"></label>
+        <label>자산총계<input data-k="assets" inputmode="decimal"></label>
+        <label>자본총계<input data-k="equity" inputmode="decimal"></label>
+        <div class="out">
+          <div><span>순이익률 <span class="f">= 순이익 ÷ 매출액</span></span><b data-o="npm">–</b></div>
+          <div><span>총자산회전율 <span class="f">= 매출액 ÷ 자산</span></span><b data-o="at">–</b></div>
+          <div><span>재무레버리지 <span class="f">= 자산 ÷ 자본</span></span><b data-o="lev">–</b></div>
+          <div><span>ROA <span class="f">= 순이익 ÷ 자산</span></span><b data-o="roa">–</b></div>
+          <div><span>ROE <span class="f">= 세 비율의 곱</span></span><b data-o="roe">–</b></div>
+        </div>
+        <div class="tools"><button data-ex>예시 넣기</button><button data-clear>지우기</button></div>
+        <p class="tip">ROE가 높아도 레버리지(부채)가 원인이라면 위험도 함께 큽니다. 기초·기말 평균 잔액을 쓰면 더 정확합니다.</p>
+      </div>
+
+      <!-- 3. EV/EBITDA -->
+      <div class="calc" data-calc="ev">
+        <h3>EV / EBITDA</h3>
+        <p class="desc">부채까지 포함한 기업가치를 현금창출력과 비교합니다.</p>
+        <label>시가총액<input data-k="mcap" inputmode="decimal"></label>
+        <label><span>총차입금 <small>(리스부채 포함)</small></span><input data-k="debt" inputmode="decimal"></label>
+        <label>현금성자산<input data-k="cash" inputmode="decimal"></label>
+        <label>영업이익<input data-k="op" inputmode="decimal"></label>
+        <label>감가상각비 + 무형자산상각비<input data-k="da" inputmode="decimal"></label>
+        <div class="out">
+          <div><span>순차입금 <span class="f">= 차입금 − 현금</span></span><b data-o="nd">–</b></div>
+          <div><span>EV <span class="f">= 시가총액 + 순차입금</span></span><b data-o="ev">–</b></div>
+          <div><span>EBITDA <span class="f">= 영업이익 + 상각비</span></span><b data-o="ebitda">–</b></div>
+          <div><span>EV / EBITDA</span><b data-o="mult">–</b></div>
+        </div>
+        <div class="tools"><button data-ex>예시 넣기</button><button data-clear>지우기</button></div>
+        <p class="tip">IFRS 16과 US GAAP은 리스 처리가 달라 EBITDA가 다르게 나옵니다. 나라가 다른 기업을 비교할 때는 리스를 같은 기준으로 맞추세요.</p>
+      </div>
+
+      <!-- 4. 안정성 -->
+      <div class="calc" data-calc="stab">
+        <h3>부채비율 · 유동비율</h3>
+        <p class="desc">재무구조의 안정성과 단기 지급능력을 봅니다.</p>
+        <label>유동자산<input data-k="ca" inputmode="decimal"></label>
+        <label>유동부채<input data-k="cl" inputmode="decimal"></label>
+        <label>재고자산<input data-k="inv" inputmode="decimal"></label>
+        <label>부채총계<input data-k="tl" inputmode="decimal"></label>
+        <label>자본총계<input data-k="te" inputmode="decimal"></label>
+        <div class="out">
+          <div><span>유동비율 <span class="f">= 유동자산 ÷ 유동부채</span></span><b data-o="cr">–</b></div>
+          <div><span>당좌비율 <span class="f">= (유동자산 − 재고) ÷ 유동부채</span></span><b data-o="qr">–</b></div>
+          <div><span>부채비율 <span class="f">= 부채 ÷ 자본</span></span><b data-o="de">–</b></div>
+          <div><span>자기자본비율 <span class="f">= 자본 ÷ (부채 + 자본)</span></span><b data-o="er">–</b></div>
+        </div>
+        <div class="tools"><button data-ex>예시 넣기</button><button data-clear>지우기</button></div>
+        <p class="tip">흔히 유동비율 150~200% 이상, 부채비율 100~200% 이하를 무난하다고 보지만, 적정 수준은 업종마다 크게 다릅니다.</p>
+      </div>
+
+      <!-- 5. CAGR -->
+      <div class="calc" data-calc="cagr">
+        <h3>연평균성장률 (CAGR)</h3>
+        <p class="desc">매출·이익·주가가 해마다 평균 몇 %씩 늘었는지 계산합니다.</p>
+        <label>시작 값<input data-k="v0" inputmode="decimal"></label>
+        <label>끝 값<input data-k="v1" inputmode="decimal"></label>
+        <label><span>기간 <small>(년)</small></span><input data-k="n" inputmode="decimal"></label>
+        <div class="out">
+          <div><span>총 증가율 <span class="f">= 끝 ÷ 시작 − 1</span></span><b data-o="tot">–</b></div>
+          <div><span>CAGR <span class="f">= (끝 ÷ 시작)<sup>1/n</sup> − 1</span></span><b data-o="cagr">–</b></div>
+          <div><span>2배가 되는 기간 <span class="f">(이 성장률 유지 시)</span></span><b data-o="dbl">–</b></div>
+        </div>
+        <div class="tools"><button data-ex>예시 넣기</button><button data-clear>지우기</button></div>
+        <p class="tip">시작 값과 끝 값은 모두 0보다 커야 합니다. 적자에서 흑자로 바뀐 경우에는 CAGR을 계산할 수 없습니다.</p>
+      </div>
+
+      <!-- 6. 이자보상배율 · FCF -->
+      <div class="calc" data-calc="cf">
+        <h3>이자보상배율 · 잉여현금흐름</h3>
+        <p class="desc">이자를 감당할 능력과 실제로 남는 현금을 봅니다.</p>
+        <label>영업이익<input data-k="op" inputmode="decimal"></label>
+        <label>이자비용<input data-k="int" inputmode="decimal"></label>
+        <label>영업활동현금흐름<input data-k="cfo" inputmode="decimal"></label>
+        <label>설비투자 (CAPEX)<input data-k="capex" inputmode="decimal"></label>
+        <label>당기순이익<input data-k="ni" inputmode="decimal"></label>
+        <div class="out">
+          <div><span>이자보상배율 <span class="f">= 영업이익 ÷ 이자비용</span></span><b data-o="icr">–</b></div>
+          <div><span>FCF <span class="f">= 영업현금흐름 − CAPEX</span></span><b data-o="fcf">–</b></div>
+          <div><span>현금흐름 대 순이익 <span class="f">= 영업현금흐름 ÷ 순이익</span></span><b data-o="cq">–</b></div>
+        </div>
+        <div class="tools"><button data-ex>예시 넣기</button><button data-clear>지우기</button></div>
+        <p class="tip">이자보상배율이 3년 연속 1 미만이면 흔히 ‘한계기업’으로 봅니다. 영업현금흐름이 순이익보다 꾸준히 적으면 이익의 질을 점검해 볼 필요가 있습니다.</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <strong>안내</strong> · 계산 결과는 학습을 위한 참고용이며, 특정 증권의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. 입력한 숫자는 어디에도 저장되거나 전송되지 않습니다.
+    </div>
+    © 2026 accounting.or.kr
+  </div>
+</footer>
+
+<script>
+(function () {
+  const num = s => { const v = parseFloat(String(s).replace(/[,\s]/g, '')); return isFinite(v) ? v : null; };
+  const ok = (...a) => a.every(v => v !== null);
+  const fmt = (v, d) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const x = v => fmt(v, 2) + '배';
+  const pct = v => fmt(v * 100, 1) + '%';
+  const amt = v => fmt(v, Math.abs(v) < 100 && v % 1 ? 1 : 0);
+
+  const calcs = {
+    val: {
+      ex: { price: '72,000', eps: '5,400', bps: '58,000', dps: '1,450' },
+      run: (i) => ({
+        per: ok(i.price, i.eps) && i.eps > 0 ? x(i.price / i.eps) : (ok(i.eps) && i.eps <= 0 ? '적자 · 의미 없음' : null),
+        pbr: ok(i.price, i.bps) && i.bps > 0 ? x(i.price / i.bps) : null,
+        dy:  ok(i.price, i.dps) && i.price > 0 ? pct(i.dps / i.price) : null,
+        roe: ok(i.eps, i.bps) && i.bps > 0 ? pct(i.eps / i.bps) : null
+      })
+    },
+    dupont: {
+      ex: { sales: '3,000', ni: '240', assets: '4,000', equity: '2,000' },
+      run: (i) => ({
+        npm: ok(i.ni, i.sales) && i.sales ? pct(i.ni / i.sales) : null,
+        at:  ok(i.sales, i.assets) && i.assets ? fmt(i.sales / i.assets, 2) + '회' : null,
+        lev: ok(i.assets, i.equity) && i.equity > 0 ? x(i.assets / i.equity) : null,
+        roa: ok(i.ni, i.assets) && i.assets ? pct(i.ni / i.assets) : null,
+        roe: ok(i.ni, i.equity) && i.equity > 0 ? pct(i.ni / i.equity) : (ok(i.equity) && i.equity <= 0 ? '자본잠식 · 의미 없음' : null)
+      })
+    },
+    ev: {
+      ex: { mcap: '10,000', debt: '3,000', cash: '1,000', op: '1,200', da: '600' },
+      run: (i) => {
+        const nd = ok(i.debt) ? i.debt - (i.cash || 0) : null;
+        const ev = ok(i.mcap, nd) ? i.mcap + nd : null;
+        const eb = ok(i.op) ? i.op + (i.da || 0) : null;
+        return {
+          nd: nd !== null ? amt(nd) : null,
+          ev: ev !== null ? amt(ev) : null,
+          ebitda: eb !== null ? amt(eb) : null,
+          mult: ok(ev, eb) ? (eb > 0 ? x(ev / eb) : 'EBITDA 적자 · 의미 없음') : null
+        };
+      }
+    },
+    stab: {
+      ex: { ca: '1,800', cl: '1,000', inv: '500', tl: '2,000', te: '2,000' },
+      run: (i) => ({
+        cr: ok(i.ca, i.cl) && i.cl > 0 ? pct(i.ca / i.cl) : null,
+        qr: ok(i.ca, i.cl) && i.cl > 0 ? pct((i.ca - (i.inv || 0)) / i.cl) : null,
+        de: ok(i.tl, i.te) ? (i.te > 0 ? pct(i.tl / i.te) : '자본잠식') : null,
+        er: ok(i.tl, i.te) && (i.tl + i.te) > 0 ? pct(i.te / (i.tl + i.te)) : null
+      })
+    },
+    cagr: {
+      ex: { v0: '1,000', v1: '1,800', n: '5' },
+      run: (i) => {
+        const valid = ok(i.v0, i.v1) && i.v0 > 0 && i.v1 > 0;
+        const g = valid && ok(i.n) && i.n > 0 ? Math.pow(i.v1 / i.v0, 1 / i.n) - 1 : null;
+        return {
+          tot: ok(i.v0, i.v1) && i.v0 > 0 ? pct(i.v1 / i.v0 - 1) : null,
+          cagr: g !== null ? pct(g) : (ok(i.v0, i.v1, i.n) ? '계산 불가' : null),
+          dbl: g !== null ? (g > 0 ? fmt(Math.log(2) / Math.log(1 + g), 1) + '년' : '줄어드는 중') : null
+        };
+      }
+    },
+    cf: {
+      ex: { op: '900', int: '150', cfo: '1,100', capex: '700', ni: '650' },
+      run: (i) => ({
+        icr: ok(i.op, i.int) && i.int > 0 ? x(i.op / i.int) : null,
+        fcf: ok(i.cfo, i.capex) ? amt(i.cfo - i.capex) : null,
+        cq:  ok(i.cfo, i.ni) && i.ni > 0 ? x(i.cfo / i.ni) : (ok(i.ni) && i.ni <= 0 ? '순손실 · 의미 없음' : null)
+      })
+    }
+  };
+
+  document.querySelectorAll('.calc').forEach(box => {
+    const c = calcs[box.dataset.calc];
+    const inputs = box.querySelectorAll('input');
+    const update = () => {
+      const i = {};
+      inputs.forEach(el => i[el.dataset.k] = num(el.value));
+      const r = c.run(i);
+      box.querySelectorAll('[data-o]').forEach(o => o.textContent = r[o.dataset.o] ?? '–');
+    };
+    inputs.forEach(el => {
+      el.addEventListener('input', update);
+      el.addEventListener('blur', () => { const v = num(el.value); if (v !== null) el.value = v.toLocaleString('ko-KR', { maximumFractionDigits: 4 }); });
+    });
+    box.querySelector('[data-ex]').addEventListener('click', () => { inputs.forEach(el => el.value = c.ex[el.dataset.k] || ''); update(); });
+    box.querySelector('[data-clear]').addEventListener('click', () => { inputs.forEach(el => el.value = ''); update(); });
+  });
+})();
+</script>
+<script data-goatcounter="https://accountingresearch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
