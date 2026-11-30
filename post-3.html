@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미국 기업은 왜 IFRS가 아닌 US GAAP을 쓰는가 — 빅테크 재무제표 읽기와 투자 판단 | accounting.or.kr</title>
+<meta name="description" content="미국이 국제회계기준(IFRS) 대신 US GAAP을 고수하는 이유와, Apple·Alphabet·Amazon 사례로 본 회계기준 차이가 투자 판단에 미치는 영향. 김병호 칼럼.">
+<link rel="canonical" href="https://accounting.or.kr/post-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="accounting.or.kr">
+<meta property="og:title" content="미국 기업은 왜 IFRS가 아닌 US GAAP을 쓰는가 — 빅테크 재무제표 읽기와 투자 판단">
+<meta property="og:description" content="미국이 국제회계기준(IFRS) 대신 US GAAP을 고수하는 이유와, Apple·Alphabet·Amazon 사례로 본 회계기준 차이가 투자 판단에 미치는 영향. 김병호 칼럼.">
+<meta property="og:url" content="https://accounting.or.kr/post-3.html">
+<meta property="og:image" content="https://accounting.or.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  article ol, article ul { font-size: 1.05rem; padding-left: 1.4em; margin: 0 0 1.3em; }
+  article li { margin-bottom: 0.6em; }
+  article .table-wrap { overflow-x: auto; margin: 0 0 1.6em; }
+  article table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.88rem; line-height: 1.55; background: var(--card); }
+  article th, article td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  article th { background: var(--accent); color: #fff; font-weight: 600; }
+  article tbody tr:nth-child(even) td { background: var(--accent-soft); }
+  article td:first-child { font-weight: 600; white-space: nowrap; }
+  article .note { color: var(--muted); font-size: 0.9rem; }
+  article ul.sources li { font-size: 0.9rem; margin-bottom: 0.3em; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">accounting<span>.or.kr</span></a>
+    <nav>
+      <a href="about.html">소개</a>
+      <a class="on" href="column.html">칼럼</a>
+      <a class="opt" href="index.html#securities">증권</a>
+      <a class="opt" href="index.html#accounting">회계</a>
+      <a href="glossary.html">용어사전</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <div class="date">2026-12-01 · 칼럼 · 김병호</div>
+    <h1>미국 기업은 왜 IFRS가 아닌 US GAAP을 쓰는가 — 빅테크 재무제표 읽기와 투자 판단</h1>
+
+<h2>1. 요약</h2>
+<p>미국 상장사가 US GAAP을 쓰는 것은 회계 기술의 우열 때문이라기보다 제도적 선택의 결과다. 미국 증권거래위원회(SEC)는 자국 상장사에는 US GAAP을 강제하고, 외국 기업에만 IFRS를 허용한다. 두 기준은 2000년대 이후 수렴(convergence)이 많이 진행되어 수익인식·리스 등 큰 틀은 비슷해졌다. 그러나 연구개발비 자본화, 리스비용의 손익계산서 표시, 현금흐름표의 이자 분류, 손상차손 환입 같은 세부 차이는 여전히 남아 있다. 이 차이는 Apple·Microsoft·Alphabet·Meta·Amazon 같은 빅테크의 영업이익률, EBITDA, 잉여현금흐름(FCF), PER 비교에 직접 영향을 준다. 따라서 투자자는 미국 기업과 IFRS를 쓰는 한국·유럽 기업(예: 삼성전자, SAP)을 숫자 그대로 비교하기보다, 기준 차이를 조정한 뒤 비교해야 한다.</p>
+
+<h2>2. 미국이 US GAAP을 유지하는 이유</h2>
+<p>현재 SEC는 외국 기업(Foreign Private Issuer)에게는 IASB가 제정한 IFRS를 허용하지만, 미국 국내 상장사에는 US GAAP만 요구한다 (<a href="https://www.ifrs.org/content/ifrs/home/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction.html/united-states">IFRS Foundation 국가별 현황</a>). 140여 개국이 IFRS를 쓰는 상황에서 미국이 예외로 남은 이유는 다음 다섯 가지로 정리할 수 있다.</p>
+<ol>
+  <li><strong>기준 제정 주권과 IASB 거버넌스에 대한 우려.</strong> 미국은 1973년 설립된 민간기구 FASB에 기준 제정을 맡기고, SEC가 이를 감독하는 구조를 50년 넘게 유지해 왔다. IFRS로 전환하면 세계 최대 자본시장의 규칙을 미국이 직접 통제하지 못하는 해외 기구에 넘기게 된다. 2025년 9월 SEC 위원장 폴 앳킨스(Paul Atkins)는 IASB의 재원이 안정적이지 않으면, 외국 기업에 GAAP 조정표 제출을 면제한 2007년 결정을 재검토할 수 있다고 경고했다 (<a href="https://tax.thomsonreuters.com/news/chair-paul-atkins-sec-may-reconsider-foreign-companies-use-of-global-accounting-standards-in-us/">Thomson Reuters</a>).</li>
+  <li><strong>도입 논의가 정치적으로 좌초됨.</strong> SEC는 2007~2008년 미국 기업에도 IFRS 선택권을 주는 방안과 2014년 이후 의무 도입 로드맵을 검토했으나, 2012년 최종 보고서에서 결론 없이 사실상 논의를 멈췄다. 최근 연구는 SEC 위원들의 정치적 성향 차이가 결정을 지연시켜 미국을 국제 기준의 예외로 남게 했다고 분석한다 (<a href="https://clsbluesky.law.columbia.edu/2025/03/28/how-political-ideology-stalled-secs-ifrs-adoption/">Becker·Daske·Pelger·Zeff, 2025</a>).</li>
+  <li><strong>규칙 중심(rules-based) 체계와 소송 환경.</strong> US GAAP은 산업별·거래별로 세밀한 지침과 기준선을 둔다. 집단소송이 활발한 미국에서 경영진과 감사인은 “규정대로 했다”는 방어 근거를 선호한다. 원칙 중심(principles-based)인 IFRS는 판단의 여지가 커서 소송 위험이 커진다는 우려가 컸다.</li>
+  <li><strong>전환 비용 대비 이익이 작음.</strong> 미국 기업 대부분은 자금을 미국 시장에서 조달하므로, 국제 비교 가능성이 높아지는 이익보다 시스템·교육·계약(차입약정의 재무비율 조항 등)을 바꾸는 비용이 크다. 세법도 걸림돌이다. 미국 세법은 세무상 LIFO(후입선출법)를 쓰려면 장부에도 LIFO를 쓰도록 요구하는데, IFRS는 LIFO를 금지한다.</li>
+  <li><strong>수렴으로 전환 필요성이 줄어듦.</strong> 수익인식(ASC 606 / IFRS 15)과 리스(ASC 842 / IFRS 16) 등 핵심 기준이 공동 프로젝트로 크게 가까워졌다. 그 결과 “굳이 바꿀 이유”가 약해졌고, 두 기준은 경쟁하며 공존하는 체제로 굳어졌다.</li>
+</ol>
+
+<h2>3. 빅테크 재무제표에서 드러나는 주요 차이</h2>
+<p>같은 거래라도 기준에 따라 영업이익, EBITDA, 영업현금흐름, 순이익이 달라진다. 빅테크에 특히 영향이 큰 항목은 다음 여섯 가지다.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>항목</th><th>US GAAP</th><th>IFRS</th><th>빅테크 사례</th><th>바뀌는 지표</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>연구개발비</td><td>연구·개발 모두 원칙적으로 즉시 비용 (판매용 소프트웨어는 기술적 실현가능성 이후만 자본화)</td><td>개발단계 지출은 요건 충족 시 무형자산으로 자본화 <strong>의무</strong> (IAS 38)</td><td>Apple FY2025 R&amp;D 345.5억 달러, 매출 4,161.6억 달러의 약 8.3%를 전액 비용 처리</td><td>영업이익, 자산, ROA</td></tr>
+    <tr><td>리스</td><td>운용리스·금융리스 이원 모델. 운용리스는 정액 임차료로 영업비용 처리</td><td>단일 모델. 감가상각비 + 이자비용으로 분리 (IFRS 16)</td><td>Amazon 2025년 말 운용리스 사용권자산 860.5억 달러 (데이터센터·물류창고)</td><td>EBITDA, 영업현금흐름, FCF</td></tr>
+    <tr><td>주식보상비용</td><td>용역조건만 있는 분할 가득 보상은 정액 인식 선택 가능</td><td>분할 가득은 회차별(가속) 인식</td><td>Alphabet 2025년 주식보상비용 249.5억 달러. Apple도 정액법 적용</td><td>기간별 영업이익</td></tr>
+    <tr><td>현금흐름표 이자 분류</td><td>이자 지급은 영업활동</td><td>선택 가능 → IFRS 18(2027년~)부터 일반기업은 재무활동</td><td>회사채 발행이 많은 Apple·Alphabet·Meta</td><td>영업현금흐름, FCF</td></tr>
+    <tr><td>손상차손 환입</td><td>금지</td><td>영업권 외 자산은 환입 가능</td><td>하드웨어 재고·설비 비중이 큰 Apple·Amazon</td><td>이익 변동성</td></tr>
+    <tr><td>비상장 지분투자 평가</td><td>관측가능한 가격 변동을 당기손익 반영 (ASC 321)</td><td>기타포괄손익(FVOCI) 지정 선택 가능</td><td>Alphabet 2025년 기타수익 297.9억 달러로 순이익(1,321.7억)이 영업이익(1,290.4억)보다 큼</td><td>순이익, EPS, PER</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Apple — 연구개발비.</strong> Apple은 매년 300억 달러 넘는 R&amp;D를 모두 비용으로 처리한다 (<a href="https://www.nasdaq.com/press-release/apple-reports-fourth-quarter-results-2025-10-30">Apple FY2025 실적 발표</a>). IFRS를 쓰는 기업이었다면 일부를 무형자산으로 올리고 수년에 걸쳐 상각했을 것이다. 따라서 Apple의 영업이익률(약 32%)은 IFRS 기업과 비교할 때 보수적으로 표시된 숫자이며, 반대로 자산이 작게 잡혀 ROA·ROE는 높게 보인다.</p>
+<p><strong>Amazon·Microsoft·Meta — 리스와 AI 데이터센터.</strong> US GAAP에서 운용리스 비용은 영업비용에 한 줄로 들어가 EBITDA를 낮춘다. IFRS 16에서는 같은 비용이 감가상각비와 이자로 나뉘어 EBITDA가 높아지고, 원금 상환이 재무활동으로 빠져 영업현금흐름도 커진다. Amazon은 2025년 FCF가 112억 달러로 급감했다고 발표했는데 (<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/">Amazon 4분기 실적</a>), 리스 처리 방식에 따라 이 수치가 달라지기 때문에 회사도 “금융리스 원금상환 차감 후 FCF”를 별도로 공시한다.</p>
+<p><strong>Alphabet — 주식보상과 투자이익.</strong> 249.5억 달러의 주식보상비용은 현금이 나가지 않아 영업현금흐름에 다시 더해진다 (<a href="https://www.globalbankingandfinance.com/markets/googl/annual-report/">Alphabet 2025 10-K 요약</a>). FCF만 보면 주주 희석 비용이 빠진다는 뜻이다. 또 2025년에는 영업 외 투자평가이익이 커서 순이익이 영업이익을 넘었다. US GAAP은 이를 당기손익에 넣지만, IFRS에서는 기타포괄손익으로 보낼 수도 있어 EPS와 PER이 크게 달라질 수 있다.</p>
+<p><strong>소프트웨어 개발비 — 미국도 바뀌는 중.</strong> FASB는 2025년 9월 ASU 2025-06을 발표해 내부사용 소프트웨어 자본화 기준을 애자일 개발 방식에 맞게 단계 기반에서 원칙 기반으로 바꿨다 (<a href="https://dart.deloitte.com/USDART/home/publications/deloitte/heads-up/2025/fasb-asu-amends-software-costs-guidance">Deloitte</a>). 다만 FASB는 대부분 소프트웨어의 자본화 금액이 크게 변하지 않을 것으로 본다.</p>
+
+<h2>4. 투자자 의사결정에 미치는 영향</h2>
+<p>기준 차이는 기업의 실제 가치를 바꾸지 않지만, 투자자가 보는 <strong>비율과 배수</strong>를 바꾸어 잘못된 상대비교를 낳을 수 있다.</p>
+<ul>
+  <li><strong>국가 간 밸류에이션 왜곡.</strong> K-IFRS를 쓰는 삼성전자나 IFRS를 쓰는 SAP와 Apple·Microsoft를 EV/EBITDA로 비교하면, IFRS 기업은 리스비용이 EBITDA에서 빠져 상대적으로 싸 보일 수 있다. 리스부채를 EV에 넣을지, 리스비용을 EBITDA에서 뺄지 양쪽을 같은 기준으로 맞춰야 한다.</li>
+  <li><strong>수익성·자본효율 비교.</strong> 미국 빅테크는 R&amp;D를 전액 비용 처리해 이익은 보수적이고 장부상 자본은 작다. 그 결과 ROE·ROIC가 과대평가되고 PBR은 비정상적으로 높게 나온다. Apple의 높은 ROE는 자사주 매입과 함께 이 회계 처리의 영향을 받는다. R&amp;D를 가상으로 자본화해 ROIC를 다시 계산하는 것이 정교한 비교 방법이다.</li>
+  <li><strong>현금흐름의 질.</strong> 주식보상비용은 FCF에서 빠지고, 리스·이자 분류는 기준마다 다르다. “FCF 수익률”로 기업을 고를 때는 주식보상과 금융리스 상환을 차감한 수치를 별도로 보는 것이 안전하다. AI 데이터센터 투자가 급증한 2025~2026년에는 이 차이가 더 커졌다.</li>
+  <li><strong>이익의 지속성.</strong> Alphabet처럼 투자평가이익이 순이익을 끌어올린 해에는 PER이 실제보다 낮게 보인다. 영업이익 기준 배수나 일회성 항목을 뺀 EPS로 보완해야 한다.</li>
+  <li><strong>비GAAP 지표의 함정.</strong> 미국 기업은 주식보상·구조조정비 등을 뺀 “조정 이익”을 자주 발표한다. SEC는 GAAP 수치와의 조정표를 요구하므로, 투자자는 반드시 조정표에서 무엇이 빠졌는지 확인해야 한다.</li>
+</ul>
+<p>미국 빅테크 재무제표를 볼 때의 실무 체크리스트는 다음과 같다.</p>
+<ol>
+  <li>10-K 주석에서 R&amp;D 자본화 정책과 소프트웨어 개발비 자본화 금액을 확인한다.</li>
+  <li>운용리스·금융리스 부채와 리스비용을 찾아 EV와 EBITDA를 동일 기준으로 맞춘다.</li>
+  <li>현금흐름표에서 주식보상비용을 찾아 FCF에서 차감한 수치를 함께 본다.</li>
+  <li>기타수익(Other income) 주석에서 지분투자 평가손익 등 일회성 항목을 가려낸다.</li>
+  <li>비GAAP 지표는 반드시 GAAP 조정표와 함께 읽는다.</li>
+  <li>IFRS 기업과 비교할 때는 리스·R&amp;D·이자 분류를 먼저 맞춘 뒤 배수를 비교한다.</li>
+</ol>
+
+<h2>5. 결론 및 최근 동향</h2>
+<p>미국이 US GAAP을 고수하는 것은 기준 제정 주권, 정치적 교착, 소송 환경, 전환 비용이 겹친 결과이며, 가까운 시일 내 IFRS 도입 가능성은 낮다. 오히려 2025년 SEC는 외국 기업의 IFRS 사용 허용조차 재검토할 수 있다는 신호를 보냈다.</p>
+<p>동시에 두 기준은 각자 공시를 강화하는 방향으로 움직이고 있다. IFRS 18은 2027년부터 영업이익 소계 구분과 경영진 정의 성과측정치(MPM) 공시를 의무화한다. 미국은 비용 세분화 공시(ASU 2024-03)와 소프트웨어 개발비 기준 개정(ASU 2025-06)을 순차 시행한다. 투자자에게 필요한 것은 어느 기준이 우월한지가 아니라, 숫자 뒤의 회계정책을 읽고 비교 가능하게 조정하는 습관이다.</p>
+<p class="note">※ 재무 수치는 각 회사의 FY2025 연차보고서(Apple은 2025년 9월 결산, Alphabet·Amazon은 2025년 12월 결산) 기준입니다.</p>
+
+<h2>출처</h2>
+<ul class="sources">
+  <li><a href="https://www.ifrs.org/content/ifrs/home/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction.html/united-states">IFRS Foundation — United States jurisdiction profile</a></li>
+  <li><a href="https://tax.thomsonreuters.com/news/chair-paul-atkins-sec-may-reconsider-foreign-companies-use-of-global-accounting-standards-in-us/">Thomson Reuters — Atkins: SEC may reconsider foreign companies' use of IFRS (2025.9)</a></li>
+  <li><a href="https://clsbluesky.law.columbia.edu/2025/03/28/how-political-ideology-stalled-secs-ifrs-adoption/">CLS Blue Sky Blog — How Political Ideology Stalled SEC's IFRS Adoption (2025.3)</a></li>
+  <li><a href="https://www.nasdaq.com/press-release/apple-reports-fourth-quarter-results-2025-10-30">Apple FY2025 4분기 실적 발표</a></li>
+  <li><a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/">Amazon 2025년 4분기 실적 발표</a></li>
+  <li><a href="https://www.globalbankingandfinance.com/markets/amzn/annual-report/">Amazon 2025 10-K 요약</a></li>
+  <li><a href="https://www.globalbankingandfinance.com/markets/googl/annual-report/">Alphabet 2025 10-K 요약</a></li>
+  <li><a href="https://dart.deloitte.com/USDART/home/publications/deloitte/heads-up/2025/fasb-asu-amends-software-costs-guidance">Deloitte — ASU 2025-06 소프트웨어 개발비 기준 개정</a></li>
+</ul>
+
+    <a class="back" href="column.html">← 칼럼 목록으로</a>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <strong>안내</strong> · 칼럼은 필자 개인의 견해이며, 특정 증권의 매수·매도를 권유하거나 투자·세무 자문을 제공하지 않습니다.
+    </div>
+    © 2026 accounting.or.kr
+  </div>
+</footer>
+<script data-goatcounter="https://accountingresearch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
