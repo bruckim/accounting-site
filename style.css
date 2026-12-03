@@ -100,6 +100,14 @@ ul.links small { color: var(--muted); margin-left: 6px; }
 .cv li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .cv li span:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* 칼럼 분류 제목 */
+.cat-head {
+  font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; color: var(--accent);
+  background: var(--accent-soft); border-left: 7px solid var(--accent);
+  border-radius: 0 10px 10px 0; padding: 12px 18px; margin: 0 0 14px;
+}
+h3.cat-head { font-size: 1.4rem; padding: 9px 16px; }
+
 /* 칼럼 목록 */
 ul.posts { list-style: none; padding: 0; margin: 0; }
 ul.posts li { padding: 24px 0; border-bottom: 1px solid var(--line); }
@@ -127,5 +135,7 @@ footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--m
   nav a.opt { display: none; }
   .hero h1 { font-size: 1.8rem; }
   .profile { grid-template-columns: 1fr; }
+  .cat-head { font-size: 1.4rem; padding: 10px 14px; }
+  h3.cat-head { font-size: 1.2rem; }
   .cv li { grid-template-columns: 1fr; gap: 0; }
 }
