@@ -23,8 +23,20 @@
     var cb = box.querySelector('.copy');
     cb.addEventListener('click', function () {
       var done = function () { cb.textContent = '복사됨 ✓'; cb.classList.add('ok'); setTimeout(function () { cb.textContent = '링크 복사'; cb.classList.remove('ok'); }, 2000); };
-      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(done, function () { prompt('아래 주소를 복사하세요', url); }); }
-      else { prompt('아래 주소를 복사하세요', url); }
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+        var box2 = box.querySelector('.share-url');
+        if (!box2) { box2 = document.createElement('input'); box2.className = 'share-url'; box2.readOnly = true; box2.value = url; box.appendChild(box2); }
+        box2.focus(); box2.select();
+        cb.textContent = '주소를 길게 눌러 복사하세요';
+      };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(done, fallback); }
+      else { fallback(); }
     });
   });
 })();
