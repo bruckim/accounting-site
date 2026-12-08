@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>accounting.or.kr 칼럼</title>
+  <link>https://accounting.or.kr/column.html</link>
+  <description>회계를 통하여 우리나라와 미국 등 주요 국가의 자본시장을 해설하는 김병호 칼럼</description>
+  <language>ko</language>
+  <atom:link href="https://accounting.or.kr/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>재무제표로 읽는 기업 ④ KB금융 — 매출도 영업이익도 없는 재무제표</title>
+    <link>https://accounting.or.kr/post-12.html</link>
+    <guid>https://accounting.or.kr/post-12.html</guid>
+    <description>은행 지주회사의 재무제표는 제조업과 전혀 다르다. KB금융의 2025년 실적으로 순이자마진, 대손충당금, 자본비율, 주주환원을 읽는 법을 살펴봅니다. 김병호 칼럼.</description>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>재무제표로 읽는 기업 ③ 네이버 — 공장 없는 회사의 재무제표</title>
+    <link>https://accounting.or.kr/post-11.html</link>
+    <guid>https://accounting.or.kr/post-11.html</guid>
+    <description>2025년 네이버의 재무제표에서 검색에서 커머스로 옮겨 가는 매출 구조, 영업이익과 순이익이 엇갈린 이유, 두나무 결합이 연결 범위에 주는 의미를 읽습니다. 김병호 칼럼.</description>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>재무제표로 읽는 기업 ② 현대차 — 두 개의 회사가 들어 있는 재무제표</title>
+    <link>https://accounting.or.kr/post-10.html</link>
+    <guid>https://accounting.or.kr/post-10.html</guid>
+    <description>2025년 현대차의 재무제표에서 관세 4.1조원의 무게, 연결 부채비율 189%의 진실, 영업현금흐름이 마이너스가 되는 이유를 읽습니다. 김병호 칼럼.</description>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>재무제표로 읽는 기업 ① 삼성전자 — 이익은 출렁여도 현금은 흐른다</title>
+    <link>https://accounting.or.kr/post-9.html</link>
+    <guid>https://accounting.or.kr/post-9.html</guid>
+    <description>2025년 삼성전자의 손익계산서, 현금흐름표, 재무상태표에서 핵심 숫자를 골라 메모리 사이클, 현금창출력, 순현금 90조원의 의미를 읽습니다. 김병호 칼럼.</description>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>한국 시가총액 1위 기업의 반세기: 찰스 다윈의 적자생존 3</title>
+    <link>https://accounting.or.kr/post-8.html</link>
+    <guid>https://accounting.or.kr/post-8.html</guid>
+    <description>건설, 은행, 전력, 통신, 반도체로 이어진 한국 시가총액 1위의 계보를 따라가며, 기업 생태계의 적자생존을 회계의 눈으로 읽습니다. 김병호 칼럼.</description>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>이익과 주가의 관계: 코스피 9,000에서 5,000까지</title>
+    <link>https://accounting.or.kr/post-7.html</link>
+    <guid>https://accounting.or.kr/post-7.html</guid>
+    <description>이익 전망은 33% 늘었는데 코스피는 반토막이 났다. 지수 = EPS × PER로 2026년 하반기 하락을 분해하고, 이익의 지속성이 주가에 주는 의미를 살펴봅니다. 김병호 칼럼.</description>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>자사주 매입과 소각, 회계로 읽기</title>
+    <link>https://accounting.or.kr/post-6.html</link>
+    <guid>https://accounting.or.kr/post-6.html</guid>
+    <description>자사주는 왜 자산이 아닌가, EPS는 언제 오르는가, 소각은 왜 중요한가. 자사주 매입과 소각이 재무제표와 주주가치에 미치는 영향을 회계로 살펴봅니다. 김병호 칼럼.</description>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>코리아 디스카운트, 회계 숫자로 다시 읽기</title>
+    <link>https://accounting.or.kr/post-5.html</link>
+    <guid>https://accounting.or.kr/post-5.html</guid>
+    <description>PBR = ROE × PER로 코리아 디스카운트를 분해하고, 자사주·중복상장·시장 접근성이 주가 할인으로 이어지는 경로를 회계 숫자로 살펴봅니다. 김병호 칼럼.</description>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>인적분할과 물적분할 — LG화학과 SK하이닉스가 남긴 교훈</title>
+    <link>https://accounting.or.kr/post-4.html</link>
+    <guid>https://accounting.or.kr/post-4.html</guid>
+    <description>인적분할과 물적분할의 차이, LG화학 배터리 물적분할이 주주에게 미친 영향, SK하이닉스 솔리다임 상장 추진이 주주 반대로 중단된 이유를 살펴봅니다. 김병호 칼럼.</description>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>미국 기업은 왜 IFRS가 아닌 US GAAP을 쓰는가 — 빅테크 재무제표 읽기와 투자 판단</title>
+    <link>https://accounting.or.kr/post-3.html</link>
+    <guid>https://accounting.or.kr/post-3.html</guid>
+    <description>미국이 국제회계기준(IFRS) 대신 US GAAP을 고수하는 이유와, Apple·Alphabet·Amazon 사례로 본 회계기준 차이가 투자 판단에 미치는 영향. 김병호 칼럼.</description>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>세계 시가총액 30대 기업과 찰스 다윈(Charles Darwin)의 적자생존</title>
+    <link>https://accounting.or.kr/post-2.html</link>
+    <guid>https://accounting.or.kr/post-2.html</guid>
+    <description>2000년 세계 10대 기업 중 26년 뒤에도 10위권에 남은 곳은 단 하나. 세계 시가총액 상위 기업의 변화로 본 적자생존. 김병호 칼럼.</description>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>다우(Dow)지수와 찰스 다윈(Charles Darwin)의 적자생존</title>
+    <link>https://accounting.or.kr/post-1.html</link>
+    <guid>https://accounting.or.kr/post-1.html</guid>
+    <description>130년 다우지수의 구성 변화와 한국 시가총액 상위 기업의 변천을 통해 본 기업 생태계의 적자생존. 김병호 칼럼.</description>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+  </item>
+</channel>
+</rss>
