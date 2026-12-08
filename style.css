@@ -250,3 +250,17 @@ footer a { color: #9cc3ec; }
 .related a { text-decoration: none; font-weight: 600; transition: padding-left .2s; display: inline-block; }
 .related a::before { content: "→ "; color: #e8735a; }
 .related a:hover { padding-left: 6px; }
+
+/* 공유 버튼 */
+.share { margin: 36px 0 0; padding: 18px 20px; background: var(--accent-soft); border-radius: 12px; }
+.share-label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; color: var(--accent); }
+.share-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sb { display: inline-block; padding: 8px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; font-family: inherit; text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; transition: transform .15s, box-shadow .15s; line-height: 1.4; }
+.sb:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20,40,80,0.12); }
+.sb.native { background: #fee500; border-color: #fee500; color: #191919; }
+.sb.copy.ok { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
+.sb.fb { color: #1877f2; }
+.sb.x { color: #111; }
+.sb.nb { color: #03a94d; }
+.sb.li { color: #0a66c2; }
+.share + .related { margin-top: 20px; }
