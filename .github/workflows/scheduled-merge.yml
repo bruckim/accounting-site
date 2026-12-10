@@ -1,0 +1,44 @@
+# 예약 게시: 정해진 시각에 칼럼 PR을 자동으로 Merge하고 GitHub Pages 빌드를 요청합니다.
+# cron은 UTC 기준입니다. 00:05 UTC = 한국 시각 09:05.
+# GitHub 예약 실행은 몇 분~수십 분 늦어질 수 있습니다.
+name: 예약 게시 (PR 자동 Merge)
+
+on:
+  schedule:
+    - cron: '5 0 19 12 *'   # 12/19 09:05 KST → PR #2 (⑥ LG에너지솔루션)
+    - cron: '5 0 26 12 *'   # 12/26 09:05 KST → PR #3 (⑦ 2026 결산)
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'Merge할 PR 번호'
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR Merge 후 Pages 빌드 요청
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_PR: ${{ github.event.inputs.pr }}
+        run: |
+          case "$SCHEDULE" in
+            '5 0 19 12 *') PR=2 ;;
+            '5 0 26 12 *') PR=3 ;;
+            *) PR="$INPUT_PR" ;;
+          esac
+          state=$(gh pr view "$PR" --json state -q .state)
+          if [ "$state" != "OPEN" ]; then
+            echo "PR #$PR 상태가 $state 이므로 할 일이 없습니다."
+            exit 0
+          fi
+          gh pr merge "$PR" --merge
+          sleep 10
+          gh api -X POST "repos/$GH_REPO/pages/builds" || echo "Pages 빌드 요청 실패 (이미 빌드 중일 수 있음)"
