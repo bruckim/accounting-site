@@ -12,6 +12,16 @@
     { cls: 'li', label: '링크드인', href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(url) }
   ];
   document.querySelectorAll('.share').forEach(function (box) {
+    // 구독 안내: 공유 버튼 바로 위에 한 번만 넣습니다.
+    if (!document.querySelector('.subscribe')) {
+      var sub = document.createElement('div');
+      sub.className = 'subscribe';
+      sub.innerHTML = '<div class="sub-text"><b>매주 토요일, 새 칼럼과 영상</b>' +
+        '<span>재무제표로 읽는 기업과 자본시장 이야기를 4분 영상과 1분 쇼츠로도 전합니다.</span></div>' +
+        '<div class="sub-btns"><a class="sub-yt" href="https://www.youtube.com/@accountingorkr?sub_confirmation=1" target="_blank" rel="noopener">▶ 유튜브 구독하기</a>' +
+        '<a class="sub-rss" href="feed.xml">RSS로 받아보기</a></div>';
+      box.parentNode.insertBefore(sub, box);
+    }
     var html = '<span class="share-label">이 칼럼 공유하기</span><div class="share-btns">';
     if (navigator.share) html += '<button type="button" class="sb native">공유하기 (카카오톡 등)</button>';
     html += '<button type="button" class="sb copy">링크 복사</button>';
