@@ -8,6 +8,7 @@ on:
     - cron: '5 0 19 12 *'   # 12/19 09:05 KST → PR #2 (⑥ LG에너지솔루션)
     - cron: '5 0 26 12 *'   # 12/26 09:05 KST → PR #3 (⑦ 2026 결산)
     - cron: '5 0 2 1 *'     # 1/2 09:05 KST → PR #4 (⑧ 분식회계)
+    - cron: '5 0 9 1 *'     # 1/9 09:05 KST → PR #5 (⑨ 감가상각)
   workflow_dispatch:
     inputs:
       pr:
@@ -34,6 +35,7 @@ jobs:
             '5 0 19 12 *') PR=2 ;;
             '5 0 26 12 *') PR=3 ;;
             '5 0 2 1 *') PR=4 ;;
+            '5 0 9 1 *') PR=5 ;;
             *) PR="$INPUT_PR" ;;
           esac
           state=$(gh pr view "$PR" --json state -q .state)
