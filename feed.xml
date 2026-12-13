@@ -6,7 +6,14 @@
   <description>회계를 통하여 우리나라와 미국 등 주요 국가의 자본시장을 해설하는 김병호 칼럼</description>
   <language>ko</language>
   <atom:link href="https://accounting.or.kr/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 09 Jan 2027 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>서버 수명을 늘리면 이익이 늘어난다 — 빅테크 AI 투자와 감가상각</title>
+    <link>https://accounting.or.kr/post-17.html</link>
+    <guid>https://accounting.or.kr/post-17.html</guid>
+    <description>빅테크가 한 해 7천억 달러를 AI 데이터센터에 쓰는 시대, 서버를 몇 년 쓴다고 보느냐에 따라 이익이 수십억 달러씩 달라집니다. 내용연수 변경의 효과와 마이클 버리의 경고, 투자자가 볼 숫자를 정리합니다. 김병호 칼럼.</description>
+    <pubDate>Sat, 09 Jan 2027 09:00:00 +0900</pubDate>
+  </item>
   <item>
     <title>분식회계는 지금도 일어난다 — 엔론에서 2026년 피델릭스까지</title>
     <link>https://accounting.or.kr/post-16.html</link>
