@@ -281,6 +281,45 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
+<script>
+// 이번 주 칼럼: feed.xml에서 이미 게시된 가장 최신 칼럼을 가져와 '영상으로 보는 칼럼' 위에 카드로 넣습니다.
+(function () {
+  var anchor = document.getElementById('videos');
+  if (!anchor || !window.fetch || !window.DOMParser) return;
+  fetch('feed.xml', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (txt) {
+    var doc = new DOMParser().parseFromString(txt, 'application/xml');
+    var now = Date.now();
+    var items = Array.prototype.map.call(doc.querySelectorAll('item'), function (it) {
+      var g = function (t) { var n = it.querySelector(t); return n ? n.textContent.trim() : ''; };
+      return { title: g('title'), desc: g('description').replace(/\s*김병호 칼럼\.?$/, ''),
+               href: g('link').replace(/^https?:\/\/[^\/]+\//, ''), date: new Date(g('pubDate')) };
+    }).filter(function (x) { return x.href && !isNaN(x.date) && x.date.getTime() <= now; })
+      .sort(function (a, b) { return b.date - a.date; });
+    if (!items.length) return;
+    var a = items[0], m = a.href.match(/post-(\d+)\.html/);
+    var ymd = function (d) { return new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10); };
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    var box = el('section', 'latest'); box.id = 'latest'; box.setAttribute('aria-label', '이번 주 칼럼');
+    var card = el('a', 'latest-card'); card.href = a.href;
+    if (m) {
+      var th = el('div', 'latest-thumb'), img = el('img'); img.src = 'img/v-post' + m[1] + '.jpg'; img.alt = '';
+      img.onerror = function () { th.style.display = 'none'; }; th.appendChild(img); card.appendChild(th);
+    }
+    var body = el('div', 'latest-body');
+    body.appendChild(el('span', 'latest-tag', '이번 주 칼럼'));
+    body.appendChild(el('h2', 'latest-title', a.title));
+    body.appendChild(el('p', 'latest-desc', a.desc));
+    var meta = el('span', 'latest-meta'); meta.appendChild(el('span', 'latest-date', ymd(a.date))); meta.appendChild(el('span', 'latest-go', '칼럼 읽기 →'));
+    body.appendChild(meta); card.appendChild(body); box.appendChild(card);
+    if (items.length > 1) {
+      var more = el('div', 'latest-more'); more.appendChild(el('span', '', '지난 칼럼'));
+      items.slice(1, 3).forEach(function (x) { var l = el('a', '', x.title); l.href = x.href; more.appendChild(l); });
+      box.appendChild(more);
+    }
+    anchor.parentNode.insertBefore(box, anchor);
+  }).catch(function () {});
+})();
+</script>
 <script data-goatcounter="https://accountingresearch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
