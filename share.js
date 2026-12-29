@@ -5,6 +5,8 @@
   var ogt = document.querySelector('meta[property="og:title"]');
   var title = ogt ? ogt.content : document.title;
   var e = encodeURIComponent;
+  // 카카오톡 등으로 공유하거나 복사한 링크로 들어온 방문을 통계에서 구분하기 위한 꼬리표
+  var tagged = url + (url.indexOf('?') < 0 ? '?' : '&') + 'utm_source=share';
   var links = [
     { cls: 'fb', label: '페이스북', href: 'https://www.facebook.com/sharer/sharer.php?u=' + e(url) },
     { cls: 'x', label: 'X', href: 'https://twitter.com/intent/tweet?url=' + e(url) + '&text=' + e(title) },
@@ -29,23 +31,23 @@
     html += '</div>';
     box.innerHTML = html;
     var nb = box.querySelector('.native');
-    if (nb) nb.addEventListener('click', function () { navigator.share({ title: title, url: url }).catch(function () {}); });
+    if (nb) nb.addEventListener('click', function () { navigator.share({ title: title, url: tagged }).catch(function () {}); });
     var cb = box.querySelector('.copy');
     cb.addEventListener('click', function () {
       var done = function () { cb.textContent = '복사됨 ✓'; cb.classList.add('ok'); setTimeout(function () { cb.textContent = '링크 복사'; cb.classList.remove('ok'); }, 2000); };
       var fallback = function () {
         var ta = document.createElement('textarea');
-        ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        ta.value = tagged; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
         var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
         document.body.removeChild(ta);
         if (ok) { done(); return; }
         var box2 = box.querySelector('.share-url');
-        if (!box2) { box2 = document.createElement('input'); box2.className = 'share-url'; box2.readOnly = true; box2.value = url; box.appendChild(box2); }
+        if (!box2) { box2 = document.createElement('input'); box2.className = 'share-url'; box2.readOnly = true; box2.value = tagged; box.appendChild(box2); }
         box2.focus(); box2.select();
         cb.textContent = '주소를 길게 눌러 복사하세요';
       };
-      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(done, fallback); }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(tagged).then(done, fallback); }
       else { fallback(); }
     });
   });
