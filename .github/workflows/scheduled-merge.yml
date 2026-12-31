@@ -9,6 +9,7 @@ on:
     - cron: '5 0 26 12 *'   # 12/26 09:05 KST → PR #3 (⑦ 2026 결산)
     - cron: '5 0 2 1 *'     # 1/2 09:05 KST → PR #4 (⑧ 분식회계)
     - cron: '5 0 9 1 *'     # 1/9 09:05 KST → PR #5 (⑨ 감가상각)
+    - cron: '5 0 16 1 *'    # 1/16 09:05 KST → PR #6 (고배당 분리과세)
   workflow_dispatch:
     inputs:
       pr:
@@ -36,6 +37,7 @@ jobs:
             '5 0 26 12 *') PR=3 ;;
             '5 0 2 1 *') PR=4 ;;
             '5 0 9 1 *') PR=5 ;;
+            '5 0 16 1 *') PR=6 ;;
             *) PR="$INPUT_PR" ;;
           esac
           state=$(gh pr view "$PR" --json state -q .state)
